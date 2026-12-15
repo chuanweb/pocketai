@@ -27,7 +27,7 @@ It runs real pretrained models; it is not a toy. It is also slow compared with l
 
 1. Download `PocketAI-USB.zip` from the [Releases page](https://github.com/chuanweb/pocketai/releases).
 2. Plug in a **FAT32** USB stick. Unzip and double-click `INSTALL_TO_USB.bat`, pick the drive letter, type `YES`. It only copies files; it never formats or deletes anything.
-3. Double-click `ADD_MODEL.bat` to add a model: your own `.gguf`, or Gemma 4 E2B fetched with Ollama (`ollama pull gemma4:e2b`). Models are not included and keep their own licences. Each file must be under 4 GB (FAT32).
+3. Double-click `ADD_GEMMA4.bat` to download Gemma 4 E2B straight onto the USB (asks YES first, resumable, SHA-256 checked, no Ollama needed), or `ADD_MODEL.bat` to copy your own `.gguf`. Models are not included and keep their own licences. Each file must be under 4 GB (FAT32).
 4. Boot the PC from the USB (boot-menu key F12/F10/Esc/F8). Needs UEFI x86-64 and **Secure Boot off**. Gemma 4 needs 8 GB RAM or more; SmolLM2 needs about 1 GB.
 5. Choose the model from the menu, or type `talk`. Commands: `help`, `info`, `models`, `verify`, `config`, `/reset`, `/exit`, `/telex on|off`.
 
