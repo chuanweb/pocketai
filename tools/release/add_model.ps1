@@ -7,7 +7,7 @@ function Pick-Root {
     if ($Target) { return $Target }
     $vols = @(Get-Volume | Where-Object { $_.DriveLetter -and $_.DriveType -eq "Removable" })
     if (-not $vols) { Write-Host "No removable USB drive found. Plug in the USB that you installed PocketAI on." -ForegroundColor Red; exit 1 }
-    $vols | ForEach-Object { "{0}:  {1,-16} {2,-8} {3,6:N1} GB free" -f $_.DriveLetter, $_.FileSystemLabel, $_.FileSystem, ($_.SizeRemaining/1GB) }
+    foreach ($x in $vols) { Write-Host ("{0}:  {1,-16} {2,-8} {3,6:N1} GB free" -f $x.DriveLetter, $x.FileSystemLabel, $x.FileSystem, ($x.SizeRemaining/1GB)) }   # Write-Host: must not leak into the return value
     $l = (Read-Host "`nDrive letter of the PocketAI USB (for example E)").Trim().TrimEnd(":").ToUpper()
     $v = $vols | Where-Object { $_.DriveLetter -eq $l }
     if (-not $v) { Write-Host "$l is not in the list. Stopped." -ForegroundColor Red; exit 1 }
