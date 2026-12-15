@@ -1,0 +1,33 @@
+# PocketAI: AI chạy từ USB, không cần hệ điều hành
+
+**Cắm USB, khởi động máy từ USB và trò chuyện với một model ngôn ngữ chạy ngay trên máy. Không cần Windows, không cần Linux, không cần cài đặt, không cần internet.**
+
+PocketAI là ứng dụng UEFI viết bằng C thuần (không libc, không hệ điều hành). Nó đọc model GGUF từ USB và tự chạy toàn bộ phép tính transformer, có kernel AVX2, bộ tách từ, console khung hình và bộ gõ tiếng Việt Telex.
+
+> [English](README.md) | Tiếng Việt
+
+**Trạng thái: thử nghiệm. Mới kiểm tra trong máy ảo QEMU. Chưa kiểm chứng trên máy thật, và đó là chỗ cần mọi người giúp nhất.**
+
+## Đã làm được
+
+- Chạy model thật: **SmolLM2-135M-Instruct** (138 MB) và **Gemma 4 E2B** (3,5 GB). Kết quả tính toán khớp PyTorch (Gemma 4: 16/16 vị trí).
+- Kernel AVX2 tự bật khi CPU hỗ trợ. Gemma 4 trong QEMU khoảng 1,4-1,9 token/giây; SmolLM2 nhanh hơn nhiều.
+- Hiển thị đủ chữ Việt bằng font nhúng sẵn, gõ **Telex** trực tiếp (`tieengs Vieetj` ra "tiếng Việt").
+- Cài USB bằng một cú bấm (`INSTALL_TO_USB.bat`), thêm model bằng `ADD_MODEL.bat`. Không format, không xoá gì.
+- Chưa có: hình ảnh/âm thanh, GPU, đa nhân, AVX-512. **Máy thật: chưa kiểm chứng.**
+
+## Dùng thử (không cần biên dịch)
+
+1. Tải `PocketAI-USB.zip` ở mục [Releases](https://github.com/chuanweb/pocketai/releases).
+2. Cắm USB **FAT32**, giải nén, bấm đúp `INSTALL_TO_USB.bat`, chọn đúng chữ ổ, gõ `YES`.
+3. Bấm đúp `ADD_MODEL.bat` để thêm model: file `.gguf` bạn có sẵn, hoặc Gemma 4 E2B qua Ollama (`ollama pull gemma4:e2b`). Mỗi file phải dưới 4 GB. Model không kèm theo và có giấy phép riêng.
+4. Khởi động máy từ USB (phím F12/F10/Esc/F8), cần UEFI x86-64 và **tắt Secure Boot**. Gemma 4 cần RAM từ 8 GB; SmolLM2 cần khoảng 1 GB.
+5. Chọn model trong menu hoặc gõ `talk`. Lệnh: `/reset`, `/exit`, `/telex on|off`.
+
+## Cần giúp: thử trên máy thật
+
+Hãy khởi động thử trên máy thật rồi [mở báo cáo phần cứng](../../issues/new?template=hardware_report.md): hãng máy, CPU, RAM, có boot không, chữ Việt và Telex có đúng không, tốc độ (`tok/s`).
+
+## Dành cho người phát triển
+
+Xem phần "Build from source" và "Layout" trong [README.md](README.md), cùng `docs/` và `CONTRIBUTING.md`. Mã nguồn dùng giấy phép MIT.
