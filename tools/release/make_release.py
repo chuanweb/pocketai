@@ -12,7 +12,7 @@ for d in ("MODELS", "CONFIG", "LOGS", "SYSTEM"): os.makedirs(os.path.join(pl, "P
 for f in os.listdir(os.path.join(pl, "POCKETAI", "MODELS")): os.remove(os.path.join(pl, "POCKETAI", "MODELS", f))
 open(os.path.join(pl, "POCKETAI", "MODELS", "PUT_YOUR_MODEL_HERE.txt"), "w").write("Copy your .gguf model file into this folder.\n")
 t = os.path.join(R, "tools", "release")
-for f in ("install_usb.ps1", "INSTALL_TO_USB.bat", "add_model.ps1", "ADD_MODEL.bat", "ADD_GEMMA4.bat", "README_USB.txt"): shutil.copy(os.path.join(t, f), out)
+for f in ("install_usb.ps1", "INSTALL_TO_USB.bat", "add_model.ps1", "ADD_MODEL.bat", "ADD_GEMMA4.bat", "setup_new_usb.ps1", "SETUP_NEW_USB.bat", "README_USB.txt"): shutil.copy(os.path.join(t, f), out)
 z = out + ".zip"
 with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED) as zf:
     for root, _, files in os.walk(out):

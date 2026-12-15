@@ -1,6 +1,9 @@
 POCKETAI - portable AI on a USB stick
 =====================================
-1. Plug in a USB stick formatted as FAT32 (a normal new stick usually is).
+0. NEW or unformatted USB stick (or one that is not FAT32)? Just double-click SETUP_NEW_USB.bat: it does everything
+   (erase -> FAT32 -> install -> optional Gemma 4 download). It ERASES the stick you pick and makes you type ERASE first;
+   it only offers USB sticks up to 128 GB and never the Windows disk. Then skip to step 4.
+1. Otherwise plug in a USB stick formatted as FAT32 (a normal new stick usually is).
 2. Double-click INSTALL_TO_USB.bat, pick the USB drive letter, type YES. It only copies files; nothing is formatted or deleted.
 3. Double-click ADD_MODEL.bat to put a model on the USB:
    1 = you already have a .gguf file (drag it into the window to paste its path), it is copied for you;
