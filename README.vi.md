@@ -11,7 +11,7 @@ PocketAI là ứng dụng UEFI viết bằng C thuần (không libc, không hệ
 ## Đã làm được
 
 - Chạy model thật: **SmolLM2-135M-Instruct** (138 MB) và **Gemma 4 E2B** (3,5 GB). Kết quả tính toán khớp PyTorch (Gemma 4: 16/16 vị trí).
-- Kernel AVX2 tự bật khi CPU hỗ trợ. Gemma 4 trong QEMU khoảng 1,4-1,9 token/giây; SmolLM2 nhanh hơn nhiều.
+- Kernel AVX2 tự bật khi CPU hỗ trợ. Đã đo: SmolLM2 khoảng 95 token/giây trên một lõi i7-13700T (chạy trực tiếp, không giả lập); Gemma 4 khoảng 1,4-1,9 token/giây trong QEMU. Chưa đo trên máy thật khác.
 - Hiển thị đủ chữ Việt bằng font nhúng sẵn, gõ **Telex** trực tiếp (`tieengs Vieetj` ra "tiếng Việt").
 - Cài USB bằng một cú bấm (`INSTALL_TO_USB.bat`), thêm model bằng `ADD_MODEL.bat`. Không format, không xoá gì.
 - Chưa có: hình ảnh/âm thanh, GPU, đa nhân, AVX-512. **Máy thật: chưa kiểm chứng.**

@@ -15,7 +15,7 @@ PocketAI is a UEFI application written in freestanding C (no libc, no OS). It lo
 | UEFI app: shell, system info, FAT file access, config file, model menu, SHA-256 model check | Implemented, QEMU tested |
 | Llama-architecture models (F32/F16/Q8_0/Q4_0, GQA, RoPE, KV cache) with GPT-2 BPE tokenizer: **SmolLM2-135M-Instruct (Q8_0)** | Host unit tested (logits match PyTorch), QEMU tested |
 | **Gemma 4 E2B** (Q4_K_M: Q4_K/Q6_K/BF16, sliding + global attention, shared KV, per-layer embeddings, SPM tokenizer) | Forward pass matches PyTorch on 16/16 positions, tokenizer verified, multi-turn chat in QEMU (ctx 1024, Vietnamese) |
-| AVX2+FMA+F16C kernels (Q8_0, Q4_K, Q6_K), enabled only if the CPU supports them | Host tested; speed in QEMU+WHPX about 1.4-1.9 tok/s for Gemma 4, much faster for SmolLM2 |
+| AVX2+FMA+F16C kernels (Q8_0, Q4_K, Q6_K), enabled only if the CPU supports them | Host tested: SmolLM2 about 95 tok/s on one P-core of an i7-13700T (4.8x scalar); Gemma 4 about 1.4-1.9 tok/s in QEMU+WHPX. Real PCs not measured |
 | Framebuffer console with embedded font (all Vietnamese letters) and live **Telex** typing (`tieengs Vieetj`) | Unit tested (36 checks) + QEMU tested with real key scancodes |
 | One-click USB installer (`INSTALL_TO_USB.bat`) and model adder (`ADD_MODEL.bat`) | Folder-copy tested; real USB not tested |
 | **Real hardware** (boot, display, keyboard, speed) | **Not verified** |
