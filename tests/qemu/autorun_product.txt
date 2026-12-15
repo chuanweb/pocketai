@@ -1,0 +1,8 @@
+config
+models
+menu
+1
+What is the capital of France?
+And what is it known for?
+/exit
+shutdown

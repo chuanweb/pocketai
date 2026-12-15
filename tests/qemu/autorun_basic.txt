@@ -1,0 +1,7 @@
+# automated boot test
+info
+heaptest
+tensortest
+gguf \POCKETAI\MODELS\TINY.GGUF
+gen \POCKETAI\MODELS\TOY.GGUF 6 Hello world
+shutdown

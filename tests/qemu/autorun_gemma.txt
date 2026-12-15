@@ -1,0 +1,5 @@
+talk
+What is the capital of France?
+And what is it known for? Answer briefly.
+/exit
+shutdown

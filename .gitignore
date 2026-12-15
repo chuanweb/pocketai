@@ -1,0 +1,8 @@
+build/
+*.img
+*.gguf
+*.efi
+*.o
+*.exe
+__pycache__/
+*.pyc
