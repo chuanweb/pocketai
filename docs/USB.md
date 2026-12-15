@@ -68,3 +68,8 @@ on the stick. Pick one (Enter = default) to start a chat; `/reset` clears the co
 
 Limits: only the ChatML template of SmolLM2-style models is built in; other chat formats need code. Models must fit in
 RAM (the file is read fully into memory) and the loader supports only the `llama` architecture and the tensor types above.
+
+## One-click USB for customers (tools/release)
+`python tools/build/build.py && python tools/release/make_release.py` builds `dist/PocketAI-USB.zip` (about 80 KB, no models). The customer unzips it, double-clicks `INSTALL_TO_USB.bat`, picks the USB letter and types YES; the script only copies `EFI\BOOT\BOOTX64.EFI` and `POCKETAI\` onto a removable FAT32 drive (never formats or deletes; an existing `BOOTX64.EFI` is kept as `.bak`; an existing `CONFIG` is kept). The customer then copies a `.gguf` into `POCKETAI\MODELS` and boots from the USB. Models without a `SHA256SUMS.TXT` entry load normally (a wrong hash is refused).
+- **Tested**: copy logic into a plain folder (twice: config preserved), then QEMU boot of that tree with a model added: menu lists the model, AVX2 auto-enabled.
+- **Not tested**: the drive-picker on a real USB stick, real PC boot.
