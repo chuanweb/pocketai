@@ -2,12 +2,12 @@
 | Platform | Result |
 |---|---|
 | QEMU 11.1 q35 + EDK2 x86_64 (TCG) | Boots, all commands OK |
-| Real UEFI PC / USB | Not yet verified |
+| Fujitsu desktop, i7-13700T, 32 GB RAM, UEFI, Secure Boot off, USB 3.8 GB GPT + FAT32 | **Boots.** Menu, Vietnamese display and Telex OK. Gemma 4 E2B Q4_K_M (3340 MiB loaded) chats in Vietnamese at about 2.1 tok/s, context 512 |
 Observed: under QEMU the firmware leaves XCR0 AVX bits off, so PocketAI correctly reports "best SIMD: SSE4.2" despite CPUID advertising AVX/AVX2. Kernels must check `os_avx` before using AVX — real firmware may differ.
 GPU: only PCI discovery (class 0x03 + vendor). No GPU init/compute.
 
 ## USB image (TASK 005)
-Layout GPT + FAT32 ESP with `\EFI\BOOT\BOOTX64.EFI`: works in QEMU/EDK2 (USB mass storage). Real machines: **untested**. Requirements: x86-64 UEFI firmware, Secure Boot off (binary unsigned), enough RAM for model + ~100 MiB. Report results here once tried.
+Layout GPT + FAT32 ESP with `\EFI\BOOT\BOOTX64.EFI`: works in QEMU/EDK2 (USB mass storage). First real machine: works (see table above). **A USB with an MBR partition table did not show up as a UEFI boot entry; converting the stick to GPT + FAT32 fixed it** (`SETUP_NEW_USB.bat` does this). The BIOS lists the stick by its hardware name; the volume label is not shown there. Requirements: x86-64 UEFI firmware, Secure Boot off (binary unsigned), enough RAM for model + ~100 MiB. Report results here once tried.
 
 ## Gemma 4 E2B (Q4_K_M, 3.5 GB)
 - RAM: the model file (3.3 GiB) is loaded as one contiguous block plus ~0.1 GiB heap/KV: plan for >= 8 GB RAM (QEMU needed `-m 8192`; 6144 failed with largest free block 3071 MiB).

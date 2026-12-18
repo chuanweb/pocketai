@@ -6,15 +6,15 @@ PocketAI là ứng dụng UEFI viết bằng C thuần (không libc, không hệ
 
 > [English](README.md) | Tiếng Việt
 
-**Trạng thái: thử nghiệm. Mới kiểm tra trong máy ảo QEMU. Chưa kiểm chứng trên máy thật, và đó là chỗ cần mọi người giúp nhất.**
+**Trạng thái: thử nghiệm. Đã chạy được trên 1 máy thật (boot từ USB, hiện chữ Việt, trò chuyện với Gemma 4 E2B khoảng 2 token/giây); phần còn lại mới kiểm tra trong QEMU. Cần thêm báo cáo từ các máy thật khác.**
 
 ## Đã làm được
 
 - Chạy model thật: **SmolLM2-135M-Instruct** (138 MB) và **Gemma 4 E2B** (3,5 GB). Kết quả tính toán khớp PyTorch (Gemma 4: 16/16 vị trí).
-- Kernel AVX2 tự bật khi CPU hỗ trợ. Đã đo: SmolLM2 khoảng 95 token/giây trên một lõi i7-13700T (chạy trực tiếp, không giả lập); Gemma 4 khoảng 1,4-1,9 token/giây trong QEMU. Chưa đo trên máy thật khác.
+- Kernel AVX2 tự bật khi CPU hỗ trợ. Đã đo: SmolLM2 khoảng 95 token/giây trên một lõi i7-13700T (chạy trực tiếp, không giả lập); Gemma 4 khoảng 1,4-1,9 token/giây trong QEMU. Trên máy thật (i7-13700T, để bàn) Gemma 4 đạt khoảng 2,1 token/giây. Chưa đo trên máy khác.
 - Hiển thị đủ chữ Việt bằng font nhúng sẵn, gõ **Telex** trực tiếp (`tieengs Vieetj` ra "tiếng Việt").
 - Cài USB bằng một cú bấm (`INSTALL_TO_USB.bat`), thêm model bằng `ADD_MODEL.bat`. Không format, không xoá gì.
-- Chưa có: hình ảnh/âm thanh, GPU, đa nhân, AVX-512. **Máy thật: chưa kiểm chứng.**
+- Chưa có: hình ảnh/âm thanh, GPU, đa nhân, AVX-512. **Máy thật: mới kiểm chứng trên 1 máy** (Fujitsu để bàn, i7-13700T, RAM 32 GB, tắt Secure Boot, ngữ cảnh 512 token).
 
 ## Dùng thử (không cần biên dịch)
 

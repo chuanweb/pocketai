@@ -6,7 +6,7 @@ PocketAI is a UEFI application written in freestanding C (no libc, no OS). It lo
 
 > English | [Tiếng Việt](README.vi.md)
 
-**Status: experimental. Tested in QEMU only. Real-hardware results are not yet verified, and that is where help is most needed (see below).**
+**Status: experimental. Verified on one real PC (boots from USB, shows Vietnamese, chats with Gemma 4 E2B at about 2 tok/s); everything else was tested in QEMU. More real-hardware reports are what is needed most (see below).**
 
 ## What works
 
@@ -15,10 +15,10 @@ PocketAI is a UEFI application written in freestanding C (no libc, no OS). It lo
 | UEFI app: shell, system info, FAT file access, config file, model menu, SHA-256 model check | Implemented, QEMU tested |
 | Llama-architecture models (F32/F16/Q8_0/Q4_0, GQA, RoPE, KV cache) with GPT-2 BPE tokenizer: **SmolLM2-135M-Instruct (Q8_0)** | Host unit tested (logits match PyTorch), QEMU tested |
 | **Gemma 4 E2B** (Q4_K_M: Q4_K/Q6_K/BF16, sliding + global attention, shared KV, per-layer embeddings, SPM tokenizer) | Forward pass matches PyTorch on 16/16 positions, tokenizer verified, multi-turn chat in QEMU (ctx 1024, Vietnamese) |
-| AVX2+FMA+F16C kernels (Q8_0, Q4_K, Q6_K), enabled only if the CPU supports them | Host tested: SmolLM2 about 95 tok/s on one P-core of an i7-13700T (4.8x scalar); Gemma 4 about 1.4-1.9 tok/s in QEMU+WHPX. Real PCs not measured |
+| AVX2+FMA+F16C kernels (Q8_0, Q4_K, Q6_K), enabled only if the CPU supports them | Host tested: SmolLM2 about 95 tok/s on one P-core of an i7-13700T (4.8x scalar); Gemma 4 about 1.4-1.9 tok/s in QEMU+WHPX, about 2.1 tok/s on a real i7-13700T desktop |
 | Framebuffer console with embedded font (all Vietnamese letters) and live **Telex** typing (`tieengs Vieetj`) | Unit tested (36 checks) + QEMU tested with real key scancodes |
 | One-click USB installer (`INSTALL_TO_USB.bat`) and model adder (`ADD_MODEL.bat`) | Folder-copy tested; real USB not tested |
-| **Real hardware** (boot, display, keyboard, speed) | **Not verified** |
+| **Real hardware** (boot, display, keyboard, speed) | **Verified on 1 PC** (Fujitsu desktop, i7-13700T, 32 GB RAM, Secure Boot off): boots from a GPT + FAT32 USB, Vietnamese display and Telex OK, Gemma 4 E2B about 2.1 tok/s with a 512-token context. Other machines: not verified |
 | Vision / audio, GPU, multi-core, AVX-512, other architectures | Not implemented |
 
 It runs real pretrained models; it is not a toy. It is also slow compared with llama.cpp: single-threaded, no batching.
